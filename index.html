@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Happy Birthday Ry 💌</title>
+
+  <!-- Typewriter font -->
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      background: pink;
+      font-family: Arial;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    h1 {
+      font-family: 'Special Elite', monospace;
+      margin-top: 20px;
+    }
+
+    .container {
+      margin-top: 60px;
+    }
+
+    .dino {
+      font-size: 90px;
+      margin-bottom: 10px;
+    }
+
+    .envelope {
+      font-size: 70px;
+      animation: float 2s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .question {
+      margin-top: 20px;
+      font-size: 20px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #yesBtn {
+      background: white;
+    }
+
+    #noBtn {
+      position: absolute;
+      background: #ff4d6d;
+      color: white;
+    }
+
+    /* LETTER */
+    #letterBox {
+      display: none;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      width: 70%;
+      max-width: 500px;
+      padding: 20px;
+      background: #f5e6d3;
+      border: 2px solid #333;
+      border-radius: 10px;
+      font-family: 'Special Elite', monospace;
+      animation: openLetter 1s forwards;
+    }
+
+    @keyframes openLetter {
+      0% { transform: translate(-50%, -50%) scale(0) rotate(-10deg); opacity: 0; }
+      100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    /* burnt paper edges */
+    #letterBox::before {
+      content: "";
+      position: absolute;
+      top: -5px;
+      left: -5px;
+      right: -5px;
+      bottom: -5px;
+      border-radius: 12px;
+      border: 3px solid #3b2f2f;
+      filter: blur(1px);
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Happy Birthday Ry 💖</h1>
+
+<div class="container">
+  <div class="dino">🦖</div>
+  <div class="envelope">💌</div>
+
+  <div class="question">Do u want to open it?</div>
+
+  <button id="yesBtn" onclick="openLetter()">Yes 💖</button>
+  <button id="noBtn">No 😈</button>
+</div>
+
+<!-- LETTER -->
+<div id="letterBox">
+  <h2>Happy Birthday Ry 🎉</h2>
+  <p>
+    Happy birthday to my most iyakin, pretty, and cutest friend. I just want you to know how grateful I am to have you in my life. I know you’ve been through a lot, and I know how heavy everything has felt, but despite all the battles, you’re still standing.<br><br>
+
+    Happy birthday again, Ry. I hope today surrounds you with warmth and happiness. I love you more than words could ever say.<br><br>
+
+    I’ll always wish you the best.
+  </p>
+</div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+
+  function moveButton() {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 100);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  }
+
+  noBtn.addEventListener("mouseover", moveButton);
+  noBtn.addEventListener("click", moveButton);
+
+  function openLetter() {
+    document.getElementById("letterBox").style.display = "block";
+  }
+
+  // initial position
+  moveButton();
+</script>
+
+</body>
+</html>
